@@ -21,7 +21,7 @@ const agenda = perfil.agenda ?? '#contacto-empleo'
 const availability = [
   { label: 'Busco', value: perfil.disponibilidad.puesto },
   { label: 'Modalidad', value: perfil.disponibilidad.modalidad },
-  { label: 'Disponibilidad', value: perfil.disponibilidad.egreso }
+  { label: 'Disponibilidad', value: perfil.disponibilidad.inicio }
 ]
 
 // Qué aporto a un equipo: cada bloque con su evidencia
@@ -104,6 +104,7 @@ const education = [
           <dd class="mt-1 font-medium text-ink-strong">{{ item.value }}</dd>
         </div>
       </dl>
+      <p class="mt-4 max-w-[62ch] text-sm leading-6 text-ink-muted">{{ perfil.disponibilidad.nota }}</p>
 
       <div class="mt-10 flex flex-wrap gap-3">
         <a :href="perfil.enlaces.cv" :download="perfil.enlaces.cvNombre" class="button-primary group" data-evento="cv">

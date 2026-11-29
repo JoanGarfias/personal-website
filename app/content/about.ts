@@ -7,7 +7,7 @@ export const aboutQuote =
 
 export const aboutParagraphs: { text: string; draft?: boolean }[] = [
   {
-    text: 'Soy de Santo Domingo Tehuantepec, en el Istmo de Oaxaca. Estudio Ingeniería en Computación en la Universidad del Istmo y egreso en junio de 2027.'
+    text: 'Soy de Santo Domingo Tehuantepec, en el Istmo de Oaxaca. Estudio Ingeniería en Computación en la Universidad del Istmo y egreso en julio de 2027.'
   },
   {
     text: 'Me mueve construir soluciones a problemas reales y abrir oportunidades en mi región. Por eso, además de programar, cofundé Nexis Oaxaca, una comunidad de tecnología en el Istmo.'

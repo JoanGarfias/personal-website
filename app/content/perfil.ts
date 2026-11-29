@@ -21,7 +21,7 @@ export const perfil = {
     escuela: 'Universidad del Istmo',
     siglas: 'UNISTMO',
     periodo: '2022 – 2027',
-    egreso: 'junio de 2027'
+    egreso: 'julio de 2027'
   },
 
   disponibilidad: {
@@ -29,7 +29,12 @@ export const perfil = {
     estado: 'Buscando empleo',
     puesto: 'Puestos de ingeniero de software, desarrollador backend o full-stack',
     modalidad: 'Remoto desde Oaxaca',
-    egreso: 'Egreso en junio de 2027'
+    // Disponibilidad para empezar: los estudios no impiden trabajar
+    inicio: 'Inmediata, compatible con mis estudios',
+    // Frase corta para descripciones y tarjeta de perfil
+    egreso: 'Disponible para trabajar desde ahora; egreso en julio de 2027',
+    // Nota bajo la franja de disponibilidad en /contratame
+    nota: 'Termino Ingeniería en Computación en julio de 2027, y la universidad no me impide trabajar desde hoy. Por ahora busco vacantes remotas; al egresar, también puedo mudarme a otra ciudad.'
   },
 
   idiomas: [
