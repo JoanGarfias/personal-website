@@ -6,10 +6,8 @@ export const perfil = {
   nombre: 'Joan Garfias',
   nombreCompleto: 'Joan Pablo Alvarado Garfias',
   titular: 'Desarrollador de Software',
-  // Bajo el nombre en el hero y en la tarjeta de perfil
-  areas: 'backend · cloud',
   identidad:
-    'Desarrollador de software junior (backend, full-stack y cloud) del Istmo de Tehuantepec, Oaxaca, y cofundador de Nexis Oaxaca.',
+    'Desarrollador de software del Istmo de Tehuantepec, Oaxaca, y cofundador de Nexis Oaxaca.',
 
   ubicacion: {
     ciudad: 'Santo Domingo Tehuantepec',

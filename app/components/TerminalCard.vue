@@ -3,7 +3,7 @@ import { now } from '~/content/now'
 
 // Mini terminal decorativa: las líneas aparecen una tras otra al entrar en pantalla
 const lines = [
-  { cmd: 'whoami', out: 'Joan Garfias · backend & cloud' },
+  { cmd: 'whoami', out: 'Joan Garfias · desarrollador de software' },
   { cmd: 'pwd', out: '~/oaxaca/mexico' },
   { cmd: 'cat ahora.txt', out: now.text }
 ]

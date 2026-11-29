@@ -179,7 +179,7 @@ useHead({
 
       <aside class="post-cta" aria-labelledby="post-cta-title">
         <h2 id="post-cta-title" class="font-display text-2xl font-medium text-white">¿Te sirvió? Hablemos.</h2>
-        <p class="my-4 text-sm leading-6 text-white/70">Busco un puesto junior de backend, full-stack o cloud, y también me puedes invitar a dar una charla.</p>
+        <p class="my-4 text-sm leading-6 text-white/70">Busco un puesto en backend, full-stack o cloud, y también me puedes invitar a dar una charla.</p>
         <div class="flex flex-wrap gap-3">
           <NuxtLink to="/contratame" class="button-primary group" data-evento="post-contratame">Contrátame <ArrowUpRight class="arrow-swap h-4 w-4" aria-hidden="true" /></NuxtLink>
           <NuxtLink to="/contacto?motivo=evento" class="button-light group" data-evento="post-evento">Invítame a tu evento</NuxtLink>

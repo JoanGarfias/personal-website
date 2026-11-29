@@ -97,7 +97,6 @@ const education = [
       <h1 class="display-title mt-6 max-w-[16ch]">
         {{ perfil.titular }}<span class="text-accent-word">.</span>
       </h1>
-      <p class="mt-6 font-meta text-sm text-ink-muted md:text-base">{{ perfil.areas }}</p>
 
       <dl class="availability mt-10">
         <div v-for="item in availability" :key="item.label" class="availability__item">

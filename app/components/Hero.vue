@@ -20,7 +20,7 @@ const roles = [
       <img src="/_optimized/joan-480.webp" alt="Retrato de Joan Garfias" width="48" height="48" class="h-12 w-12 rounded-xl border-2 border-surface-1 object-cover shadow-md" />
       <div>
         <p class="font-medium leading-tight text-ink-strong">{{ perfil.nombre }}</p>
-        <p class="font-meta text-[0.8125rem] text-ink-muted">{{ perfil.areas }}</p>
+        <p class="font-meta text-[0.8125rem] text-ink-muted">{{ perfil.titular }}</p>
       </div>
     </div>
 

@@ -198,7 +198,7 @@ const projectInfo = computed(() => ({
 
             <div class="relative overflow-hidden rounded-feature bg-surface-inverse p-7 text-white">
               <h2 class="font-display text-2xl font-medium text-white">¿Buscas a alguien así para tu equipo?</h2>
-              <p class="my-4 text-sm leading-6 text-white/70">Busco un puesto junior de backend, full-stack o cloud. Hablemos de tu vacante.</p>
+              <p class="my-4 text-sm leading-6 text-white/70">Busco un puesto en backend, full-stack o cloud. Hablemos de tu vacante.</p>
               <NuxtLink to="/contacto?motivo=empleo" class="button-primary group w-full" data-evento="caso-empleo">Hablemos <ArrowUpRight class="arrow-swap h-4 w-4" aria-hidden="true" /></NuxtLink>
             </div>
           </div>

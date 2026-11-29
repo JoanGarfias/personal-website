@@ -8,7 +8,7 @@ const doors = [
     id: 'empleo',
     icon: Briefcase,
     question: '¿Buscas talento para tu equipo?',
-    text: 'Busco un puesto junior de backend, full-stack o cloud. Aquí están mi experiencia, mis proyectos y mi CV.',
+    text: 'Busco un puesto en backend, full-stack o cloud. Aquí están mi experiencia, mis proyectos y mi CV.',
     cta: 'Ver mi perfil profesional',
     to: '/contratame'
   },

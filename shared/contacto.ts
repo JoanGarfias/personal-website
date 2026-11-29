@@ -62,7 +62,7 @@ export const DEFINICIONES: Record<Motivo, DefinicionMotivo> = {
       nombre,
       correo,
       { id: 'empresa', label: 'Empresa', tipo: 'text', requerido: true, placeholder: 'Ej. Acme', autocomplete: 'organization', max: 120 },
-      { id: 'puesto', label: 'Puesto', tipo: 'text', requerido: true, placeholder: 'Ej. Backend Developer Jr', autocomplete: 'organization-title', max: 120 },
+      { id: 'puesto', label: 'Puesto', tipo: 'text', requerido: true, placeholder: 'Ej. Desarrollador de software', autocomplete: 'organization-title', max: 120 },
       {
         id: 'modalidad',
         label: 'Modalidad',
@@ -197,7 +197,7 @@ export const validarContacto = (motivo: Motivo, entrada: Record<string, unknown>
 const etiquetaOpcion = (motivo: Motivo, campoId: string, value?: string) =>
   DEFINICIONES[motivo].campos.find(c => c.id === campoId)?.opciones?.find(o => o.value === value)?.label ?? value
 
-// Asunto del correo que recibo, para filtrar: "[EMPLEO] Acme — Backend Developer Jr"
+// Asunto del correo que recibo, para filtrar: "[EMPLEO] Acme — Desarrollador de software"
 export const asuntoCorreo = (motivo: Motivo, d: Record<string, string>) => {
   const { etiqueta } = DEFINICIONES[motivo]
   const detalle = {
