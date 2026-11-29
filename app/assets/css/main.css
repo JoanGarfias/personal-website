@@ -491,6 +491,9 @@ section[id],
 .prose-site pre span { color: var(--shiki-default); }
 :root[data-theme="dark"] .prose-site pre span { color: var(--shiki-dark); }
 
+/* El contenedor (ProseTable.vue) desplaza la tabla si no cabe, en vez de ensanchar la página */
+.prose-site .prose-table { max-width: 100%; overflow-x: auto; overscroll-behavior-x: contain; }
+.prose-site .prose-table:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
 .prose-site table { width: 100%; border-collapse: collapse; font-size: 0.9375rem; }
 .prose-site :is(th, td) { border-bottom: 1px solid var(--border-subtle); padding: 0.6rem 0.75rem; text-align: left; }
 .prose-site th { color: var(--text-strong); font-weight: 600; }
