@@ -204,6 +204,9 @@ export default defineNuxtConfig({
     // Cloudflare Pages: las páginas se prerenderizan como HTML estático y solo /api/* corre como Pages Function
     preset: 'cloudflare-pages',
     prerender: {
+      // /blog.html en vez de /blog/index.html: con index.html Cloudflare Pages redirige /blog → /blog/ (308)
+      // y el canonical/sitemap (sin barra final) apuntarían a una redirección. Así /blog responde 200 y /blog/ → /blog.
+      autoSubfolderIndex: false,
       crawlLinks: true,
       // ?motivo= / ?servicio= son la misma página: no se generan aparte (en la raíz además rompen la caché de Nitro)
       ignore: [(route: string) => route.includes('?')],
