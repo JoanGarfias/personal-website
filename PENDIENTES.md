@@ -62,7 +62,6 @@ Datos centralizados en `app/content/perfil.ts`, `metricas.ts`, `experiencia.ts` 
 |---|---|---|---|
 | Proyectos (×6) | `app/content/projects.ts` | `problem`, `decision`, `result`, `role`, `year` y la métrica de Tiven (−30% tiempo administrativo). Todo sale de tu `.md`, resumido a 1 frase | `draft: false` en cada proyecto |
 | Sobre mí | `app/content/about.ts` | Los 3 párrafos se reescribieron para el Inicio (de dónde soy, qué me mueve, sectores del CV). Se quitó el de "developer relations, soluciones técnicas y producto" | Revisa la redacción |
-| Caso de estudio UNISTMO | `app/content/proyectos/unistmo-web.md` | Dice "rendimiento excepcional"; la guía de marca prohíbe "excepcional" | Edita la frase |
 | Alt de capturas | `app/content/projects.ts` → `images[].alt` | Los alt se escribieron viendo cada captura | Revisa sobre todo `civitas/4.jpeg` (videollamada con tu equipo): ¿quieres publicarla? |
 
 ## 3. Técnico y configuración

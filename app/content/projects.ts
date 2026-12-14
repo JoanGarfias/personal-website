@@ -225,10 +225,10 @@ export const projects: Project[] = [
     tecnico: {
       role: 'Fullstack Developer',
       problem: 'El sitio anterior era difícil de navegar, no se adaptaba a celulares y cada cambio pasaba por el equipo técnico, así que la información para aspirantes y estudiantes quedaba desactualizada.',
-      decision: 'Astro para generar páginas de carga rápida y Strapi como gestor de contenidos para que el personal publique noticias y eventos; despliegue automatizado con Docker Compose y GitHub Actions.',
-      result: 'Una primera versión que carga más rápido y funciona mejor en celular que el sitio anterior, en preparación para publicarse como sitio oficial.',
+      decision: 'Arquitectura desacoplada con Astro (SSG), Strapi como headless CMS, TypeScript y PostgreSQL para que el personal edite el contenido sin depender del equipo técnico; CI/CD con GitHub Actions, Docker y Nginx, y una navegación reorganizada a partir de un estudio de card sorting con usuarios.',
+      result: 'Una versión de demostración que carga más rápido y funciona mejor en celular que el sitio anterior; sigue en desarrollo para publicarse como sitio oficial.',
       metric: null,
-      stack: ['Strapi', 'PostgreSQL', 'Docker', 'Astro', 'Tailwind CSS']
+      stack: ['Astro', 'Strapi', 'TypeScript', 'PostgreSQL', 'Docker']
     },
     featured: false,
     draft: false,
@@ -236,14 +236,14 @@ export const projects: Project[] = [
     negocio: null,
     cover: null,
     images: [
-      { src: '/projects/unistmo/1.png', width: 1876, height: 970, alt: 'Portada del sitio de la Universidad del Istmo con el banner de sus tres campus' },
-      { src: '/projects/unistmo/2.png', width: 1876, height: 970, alt: 'Página “¿Qué es la UNISTMO?” con campus, funciones y modelo educativo' },
-      { src: '/projects/unistmo/3.png', width: 1876, height: 970, alt: 'Buscador de licenciaturas de la Universidad del Istmo' },
-      { src: '/projects/unistmo/4.png', width: 1876, height: 970, alt: 'Página de becas y apoyos de la Universidad del Istmo' },
-      { src: '/projects/unistmo/5.png', width: 1876, height: 970, alt: 'Sección de servicios escolares para aspirantes en el sitio de la UNISTMO' },
-      { src: '/projects/unistmo/6.png', width: 1876, height: 970, alt: 'Directorio de contacto del personal de la Universidad del Istmo' }
+      { src: '/projects/unistmo/1.png', width: 1600, height: 900, alt: 'Portada del nuevo sitio de la Universidad del Istmo con el menú principal y el carrusel de sus campus' },
+      { src: '/projects/unistmo/2.png', width: 1600, height: 900, alt: 'Sección de la portada con los tres campus de la universidad: Juchitán, Ixtepec y Tehuantepec' },
+      { src: '/projects/unistmo/3.png', width: 1600, height: 900, alt: 'Buscador de licenciaturas con filtros por campus y tarjetas de cada programa' },
+      { src: '/projects/unistmo/4.png', width: 1600, height: 900, alt: 'Página del campus Tehuantepec con su descripción, cifras y galería del recorrido' },
+      { src: '/projects/unistmo/5.png', width: 1600, height: 900, alt: 'Sala de prensa con el total de noticias publicadas y la noticia más reciente' },
+      { src: '/projects/unistmo/6.png', width: 1600, height: 900, alt: 'Calendario escolar del ciclo 2026-2027 en la sección de servicios escolares' }
     ],
-    links: { live: 'https://www2.unistmo.edu.mx', caseStudy: '/proyectos/unistmo-web' }
+    links: { live: 'https://web-unistmo.pages.dev', caseStudy: '/proyectos/unistmo-web' }
   },
   {
     slug: 'curvex',

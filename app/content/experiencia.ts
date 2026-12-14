@@ -37,14 +37,15 @@ export const experiencia: Puesto[] = [
     puesto: 'Desarrollador Web Full-Stack',
     organizacion: 'Universidad del Istmo',
     descripcion: 'Sitio institucional',
-    periodo: 'Feb 2026 – Jun 2026',
+    periodo: 'Feb 2026 – actualidad',
     inicio: '2026-02',
-    fin: '2026-06',
+    fin: null,
     logros: [
-      'Diseñé una arquitectura desacoplada (Astro SSG + Strapi Headless CMS + PostgreSQL) para que el personal edite el sitio sin depender del equipo técnico.',
-      'Implementé el pipeline CI/CD con GitHub Actions, Docker y Nginx; rediseñé la navegación con Card Sorting y Design Thinking.'
+      'Desarrollé el nuevo sitio institucional bajo una arquitectura desacoplada (Astro SSG, Strapi headless CMS, TypeScript y PostgreSQL) para que el personal edite contenido sin depender del equipo técnico.',
+      'Implementé el pipeline de integración y despliegue continuo (CI/CD) con GitHub Actions, Docker y Nginx.',
+      'Reorganicé la arquitectura de navegación a partir de un estudio de card sorting con usuarios.'
     ],
-    url: 'https://www2.unistmo.edu.mx',
+    url: 'https://web-unistmo.pages.dev',
     caso: '/proyectos/unistmo-web'
   },
   {

@@ -1,6 +1,6 @@
 ---
 id: unistmo-web
-period: Febrero de 2026 - Junio de 2026
+period: Febrero de 2026 - Actualidad
 team: Colaborativo
 teamSize: 7
 collaborators: ["Joan Garfias", "Karla G.", "Jeremy O.", "Juan E.", "Sadie B.", "Joshua H.", "Orlando C."]
@@ -8,24 +8,27 @@ location: Oaxaca de Juárez, México
 ---
 
 ## Contexto
-Desarrollo del sitio web oficial de la Universidad del Istmo, una institución educativa reconocida en México que necesitaba renovar su presencia digital.
+Nuevo sitio web institucional de la Universidad del Istmo, una universidad pública con tres campus en el Istmo de Tehuantepec (Tehuantepec, Juchitán e Ixtepec) que necesitaba renovar su presencia digital. El proyecto sigue en desarrollo y ya puede consultarse una versión de demostración.
 
 ## Problema
-El sitio web anterior era difícil de navegar, no era responsivo y la actualización de contenidos era un proceso lento que dependía directamente del equipo técnico, lo que causaba que la información para estudiantes y profesores estuviera desactualizada.
+El sitio anterior era difícil de navegar, no se adaptaba a celulares y cada actualización de contenido pasaba por el equipo técnico. Por eso la información para aspirantes, estudiantes y profesores quedaba desactualizada.
 
 ## Solución
-Se propuso una plataforma moderna utilizando Astro para máxima velocidad (SSG) y Strapi como CMS. Esto permite que el personal administrativo actualice noticias y eventos sin tocar código, mientras se mantiene un rendimiento excepcional.
+Un sitio con arquitectura desacoplada: Astro genera páginas estáticas de carga rápida y Strapi funciona como gestor de contenidos (headless CMS) sobre PostgreSQL. Así el personal de la universidad publica noticias, eventos y avisos sin tocar código y sin depender del equipo técnico.
 
 ## Qué hice yo
-Participé desde el análisis de requerimientos. Implementé componentes clave del frontend con Astro y Tailwind CSS, y configuré el backend con Strapi, incluyendo el modelado de tipos de contenido y la integración de CI/CD con GitHub Actions y Docker Compose para el despliegue.
+*   **Desarrollo del sitio:** Desarrollé el nuevo sitio institucional con una arquitectura desacoplada (Astro SSG, Strapi headless CMS, TypeScript y PostgreSQL) para que el personal edite el contenido sin depender del equipo técnico.
+*   **CI/CD:** Implementé el pipeline de integración y despliegue continuo con GitHub Actions, Docker y Nginx.
+*   **Navegación:** Reorganicé la arquitectura de navegación a partir de un estudio de card sorting con usuarios, para que los menús sigan la forma en que aspirantes y estudiantes buscan la información.
 
 ## Decisiones técnicas
-*   **AstroJS:** Elegido por su enfoque de "Islas" y SSG, ideal para un sitio educativo con mucho contenido estático.
-*   **Strapi CMS:** Para dar autonomía al equipo de la universidad en la gestión de contenidos.
-*   **Docker Compose:** Para facilitar la replicación del entorno de desarrollo y producción.
+*   **Astro (SSG):** Un sitio institucional es mayormente contenido; generar páginas estáticas da tiempos de carga cortos y buen funcionamiento en celular.
+*   **Strapi como headless CMS:** Da autonomía al personal para gestionar el contenido, separado de la capa de presentación.
+*   **TypeScript y PostgreSQL:** Tipos compartidos para el contenido que llega del CMS y una base de datos relacional para guardarlo.
+*   **GitHub Actions, Docker y Nginx:** Cada cambio se construye y despliega de forma automática y repetible, con el mismo entorno en desarrollo y en producción.
 
 ## Retos
-Migrar la gran cantidad de datos históricos de la universidad a la nueva estructura del CMS asegurando que no se perdiera información crítica.
+Migrar la gran cantidad de información histórica de la universidad a la nueva estructura del CMS sin perder datos importantes, y ordenar decenas de secciones en una navegación que los usuarios entiendan.
 
 ## Resultado
-Una versión inicial funcional que ha mejorado significativamente los tiempos de carga y la facilidad de uso móvil en comparación con el sitio anterior. Actualmente se encuentra en mejora constante y está por publicarse como sitio web oficial.
+Una versión de demostración funcional que carga más rápido y funciona mejor en celular que el sitio anterior, con una navegación organizada según el estudio con usuarios. El proyecto sigue en desarrollo para publicarse como sitio oficial.
