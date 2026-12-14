@@ -27,7 +27,7 @@ const availability = [
 // Qué aporto a un equipo: cada bloque con su evidencia
 const strengths = [
   {
-    title: 'Llevo software a producción',
+    title: 'He trabajado en equipos para llevar software a producción',
     text: `En Tiven desarrollo módulos de negocio de un SaaS en producción; la plataforma redujo ${metricas.tivenTiempoAdministrativo.valor}% el tiempo administrativo de los salones.`,
     proof: { label: 'Caso Tiven', to: '/proyectos/tiven' }
   },
