@@ -10,6 +10,7 @@ const { personalUrl, siteName } = useRuntimeConfig().public
 <template>
   <div class="biz-shell">
     <a href="#main-content" class="skip-link">Saltar al contenido</a>
+    <div class="reading-progress" aria-hidden="true"></div>
 
     <header class="biz-header site-container">
       <NuxtLink to="/" class="biz-header__brand" :aria-label="`${siteName}, inicio`">

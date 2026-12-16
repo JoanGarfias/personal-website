@@ -50,6 +50,7 @@ const links = computed(() => [
 <style scoped>
 .talk {
   display: flex;
+  width: 100%;
   height: 100%;
   flex-direction: column;
   overflow: hidden;
@@ -59,10 +60,28 @@ const links = computed(() => [
   box-shadow: var(--shadow-card);
 }
 
+.talk {
+  transition: transform 300ms var(--ease-brand), box-shadow 300ms var(--ease-brand), border-color 300ms var(--ease-brand);
+}
+
+.talk:hover {
+  border-color: color-mix(in srgb, var(--accent) 45%, var(--border-subtle));
+  box-shadow: var(--shadow-float);
+  transform: translateY(-4px);
+}
+
 .talk__media {
   aspect-ratio: 3 / 2;
   overflow: hidden;
   background: var(--surface-2);
+}
+
+.talk__media img { transition: transform 700ms var(--ease-brand); }
+.talk:hover .talk__media img { transform: scale(1.05); }
+
+@media (prefers-reduced-motion: reduce) {
+  .talk:hover { transform: none; }
+  .talk:hover .talk__media img { transform: none; }
 }
 
 .talk__link {
