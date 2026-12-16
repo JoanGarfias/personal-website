@@ -49,6 +49,20 @@ export const experiencia: Puesto[] = [
     caso: '/proyectos/unistmo-web'
   },
   {
+    id: 'gstudio',
+    puesto: 'Backend Developer',
+    organizacion: 'GStudio',
+    descripcion: 'Contrato de formación · Cuernavaca, Morelos (remoto)',
+    periodo: 'Jul 2026 – Sep 2026',
+    inicio: '2026-07',
+    fin: '2026-09',
+    logros: [
+      'Automaticé procesos de respaldo de información, eliminando 30 minutos de intervención manual por cada ejecución.',
+      'Desarrollé módulos backend en PHP (Laravel) para sistemas en los sectores de salud y construcción, orientados a optimizar procesos operativos.'
+    ],
+    url: 'https://softwarealamedida.com'
+  },
+  {
     id: 'blueservices',
     puesto: 'Desarrollador Web',
     organizacion: 'BlueServices SC',
