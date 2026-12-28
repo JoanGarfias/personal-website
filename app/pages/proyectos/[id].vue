@@ -299,6 +299,7 @@ const projectInfo = computed(() => ({
 .case-body :deep(ul) { display: grid; gap: 0.5rem; padding-left: 1.2rem; list-style: disc; }
 .case-body :deep(li::marker) { color: var(--accent); }
 .case-body :deep(strong) { color: var(--text-strong); }
+.case-body :deep(a) { color: var(--text-strong); text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: 0.2em; }
 
 .result-block {
   border-left: 3px solid var(--accent);

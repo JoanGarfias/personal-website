@@ -246,8 +246,42 @@ export const projects: Project[] = [
     links: { live: 'https://web-unistmo.pages.dev', caseStudy: '/proyectos/unistmo-web' }
   },
   {
-    slug: 'curvex',
+    slug: 'rescatitas',
     number: '06',
+    name: 'Rescatitas',
+    summary: 'Aplicación Android para reportar mascotas perdidas, ubicarlas en un mapa y contactar a su dueño, con su propia API.',
+    year: '2026',
+    tecnico: {
+      role: 'Fullstack Developer (único desarrollador)',
+      problem: 'Las mascotas perdidas se publican en grupos de Facebook o WhatsApp: el alcance se limita a sus miembros y suelen faltar datos como la raza, las señas o el último lugar donde se les vio.',
+      decision: 'Desarrollé la app en Kotlin con Jetpack Compose y arquitectura MVVM, y una API REST en Laravel con PostgreSQL, tokens de Sanctum y fotos en Cloudflare R2. Google Maps ubica cada reporte.',
+      result: 'Una app publicada como APK que cubre el flujo principal: reportar una mascota, encontrarla en la lista o el mapa y contactar a su dueño por llamada o SMS.',
+      metric: null,
+      arch: '/projects/rescatitas/arquitectura.png',
+      stack: ['Kotlin', 'Jetpack Compose', 'Laravel', 'PHP', 'PostgreSQL', 'Docker', 'Cloudflare R2', 'Google Maps']
+    },
+    featured: false,
+    draft: false,
+    visibleEn: ['personal'],
+    negocio: null,
+    cover: null,
+    images: [
+      { src: '/projects/rescatitas/1.jpeg', width: 1920, height: 1080, alt: 'Arte promocional de Rescatitas: “Oaxaca unida por sus mascotas”, con un diseño ilustrativo de la app en un celular' },
+      { src: '/projects/rescatitas/2.png', width: 456, height: 1018, alt: 'Inicio de la app con las mascotas perdidas recientes y los accesos “¡Perdí mi mascota!” y “Quiero ayudar”' },
+      { src: '/projects/rescatitas/3.png', width: 456, height: 1018, alt: 'Formulario para crear un reporte con foto, nombre, raza y fecha de extravío' },
+      { src: '/projects/rescatitas/4.png', width: 456, height: 1018, alt: 'Selector de ubicación: con el GPS del teléfono o tocando el punto exacto en el mapa' },
+      { src: '/projects/rescatitas/5.png', width: 456, height: 1018, alt: 'Detalle de una mascota perdida con sus señas y estado, el botón de favoritos y el de eliminar, visible solo para el autor' },
+      { src: '/projects/rescatitas/6.png', width: 456, height: 1018, alt: 'Última ubicación conocida y tarjeta del dueño con botones para llamar o enviar un SMS (teléfono oculto por privacidad)' },
+      { src: '/projects/rescatitas/7.png', width: 456, height: 1018, alt: 'Mapa con el marcador de un reporte y el botón para centrarlo en la ubicación del usuario' },
+      { src: '/projects/rescatitas/8.png', width: 456, height: 1018, alt: 'Guía “¿Cómo puedo ayudar?” con los pasos para quien vio o encontró a una mascota' },
+      { src: '/projects/rescatitas/9.png', width: 456, height: 1018, alt: 'Inicio de sesión de Rescatitas con correo y contraseña' }
+    ],
+    video: 'zWtLw99NP5o',
+    links: { repo: 'https://github.com/JoanGarfias/rescatitas', caseStudy: '/proyectos/rescatitas' }
+  },
+  {
+    slug: 'curvex',
+    number: '07',
     name: 'Curvex',
     summary: 'Herramienta web de estadística: pruebas de hipótesis, regresiones y distribuciones de probabilidad con resultados y gráficas al instante.',
     year: '2025 – 2026',
@@ -274,7 +308,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'hecho-en-casa',
-    number: '07',
+    number: '08',
     name: 'Hecho en Casa',
     summary: 'Plataforma de pedidos en línea para una pastelería local: catálogo, calendario de disponibilidad, pedidos personalizados e historial del cliente.',
     year: '2024 – 2025',
