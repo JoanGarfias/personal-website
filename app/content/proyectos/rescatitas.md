@@ -1,6 +1,6 @@
 ---
 id: rescatitas
-period: Mayo 2026 - Junio 2026
+period: Febrero 2026 - Julio 2026
 team: Individual
 teamSize: 1
 location: Santo Domingo Tehuantepec, Oaxaca
