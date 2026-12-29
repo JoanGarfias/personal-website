@@ -2,6 +2,9 @@
 // Fuente de verdad de fechas y cifras: el CV (public/cv.pdf). No escribas estos datos a mano en los componentes.
 // El correo de contacto NO va aquí: nunca se muestra como texto (ver app/utils/correo.ts).
 
+// WhatsApp con mensaje prellenado; el número no se muestra como texto, solo "Envíame un mensaje"
+export const enlaceWhatsApp = (mensaje: string) => `https://wa.me/529717296179?text=${encodeURIComponent(mensaje)}`
+
 export const perfil = {
   nombre: 'Joan Garfias',
   nombreCompleto: 'Joan Pablo Alvarado Garfias',
@@ -49,8 +52,7 @@ export const perfil = {
     cv: '/cv.pdf',
     cvNombre: 'CV_Joan_Garfias.pdf',
     nexis: 'https://nexisoaxaca.tech',
-    // WhatsApp con mensaje prellenado; el número no se muestra como texto, solo "Envíame un mensaje"
-    whatsapp: `https://wa.me/529717296179?text=${encodeURIComponent('¡Hola, Joan! Te escribo desde tu sitio web.')}`
+    whatsapp: enlaceWhatsApp('¡Hola, Joan! Te escribo desde tu sitio web.')
   },
 
   // Enlace para agendar una llamada (Cal.com, Calendly…). null → "Agendar conversación" lleva al formulario.

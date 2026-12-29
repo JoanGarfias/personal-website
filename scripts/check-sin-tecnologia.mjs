@@ -2,6 +2,7 @@
 // Revisa el HTML GENERADO (dist/) del build con SITE_TARGET=proyectos: el texto visible, los alt/title/aria-label/
 // placeholder, el <title>, las meta descripciones/Open Graph y los datos estructurados (JSON-LD).
 // No revisa scripts ni estilos: el visitante no los lee.
+// Excepción: FUENTES, páginas cuyo texto aparece al interactuar y no está en el HTML generado (/diagnostico).
 //
 // Uso:
 //   pnpm check:sin-tecnologia            revisa dist/ (corre `SITE_TARGET=proyectos pnpm build` antes)
@@ -59,6 +60,17 @@ export const textoVisible = (html) => {
   return partes
 }
 
+const FUENTES = ['app/content/diagnostico.ts', 'app/utils/diagnostico.ts', 'app/pages-proyectos/diagnostico.vue']
+
+// Código fuente sin comentarios, imports ni estilos: lo que queda son sobre todo los textos
+export const textoFuente = codigo => codigo
+  .replace(/<style[\s\S]*?<\/style>/gi, '')
+  .replace(/<!--[\s\S]*?-->/g, '')
+  .replace(/\/\*[\s\S]*?\*\//g, '')
+  .replace(/^\s*\/\/.*$/gm, '')
+  .replace(/^import .*$/gm, '')
+  .replace(/\sv-html=/g, ' ') // directiva de la plantilla, no texto
+
 const htmlFiles = async (dir) => {
   const out = []
   for (const entry of await readdir(dir, { withFileTypes: true })) {
@@ -81,19 +93,24 @@ const main = async () => {
     process.exit(1)
   }
 
-  const hallazgos = []
+  const revisar = []
   for (const archivo of archivos) {
-    const html = await readFile(archivo, 'utf8')
-    for (const { donde, texto } of textoVisible(html)) {
-      for (const m of texto.matchAll(patron)) {
-        const inicio = Math.max(0, m.index - 40)
-        hallazgos.push({
-          archivo: relative(process.cwd(), archivo),
-          donde,
-          termino: m[0],
-          contexto: texto.slice(inicio, m.index + m[0].length + 40).trim()
-        })
-      }
+    for (const parte of textoVisible(await readFile(archivo, 'utf8'))) revisar.push({ archivo, ...parte })
+  }
+  for (const archivo of FUENTES) {
+    revisar.push({ archivo, donde: 'fuente', texto: textoFuente(await readFile(archivo, 'utf8')) })
+  }
+
+  const hallazgos = []
+  for (const { archivo, donde, texto } of revisar) {
+    for (const m of texto.matchAll(patron)) {
+      const inicio = Math.max(0, m.index - 40)
+      hallazgos.push({
+        archivo: relative(process.cwd(), archivo),
+        donde,
+        termino: m[0],
+        contexto: texto.slice(inicio, m.index + m[0].length + 40).replace(/\s+/g, ' ').trim()
+      })
     }
   }
 

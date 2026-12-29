@@ -22,9 +22,9 @@ const { personalUrl, siteName } = useRuntimeConfig().public
       <div class="flex items-center gap-2">
         <!-- En móvil el hero ya trae este botón; .button-primary pisa a max-sm:hidden, por eso el span -->
         <span class="max-sm:hidden">
-          <a href="#contacto" class="button-primary group" data-evento="header-contacto">
+          <NuxtLink to="/#contacto" class="button-primary group" data-evento="header-contacto">
             Cuéntame qué te pasa <ArrowUpRight class="arrow-swap h-4 w-4" aria-hidden="true" />
-          </a>
+          </NuxtLink>
         </span>
         <button
           type="button"

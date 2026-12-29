@@ -212,7 +212,7 @@ export default defineNuxtConfig({
       ignore: [(route: string) => route.includes('?')],
       // Los posts entran por crawlLinks desde /blog (los draft no se enlazan, así que no se generan)
       routes: isProyectos
-        ? ['/']
+        ? ['/', '/diagnostico']
         : ['/', '/contratame', '/comunidad', '/contacto', '/blog', '/blog/rss.xml', '/proyectos', '/habilidades', '/sobre-mi', ...projectRoutes]
     },
     // El sitio de proyectos no tiene blog ni Studio: fuera el RSS y el middleware de Studio

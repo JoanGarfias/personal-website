@@ -148,6 +148,14 @@ const preguntas = [
           </article>
         </template>
       </div>
+
+      <NuxtLink to="/diagnostico" class="diagnosis group mt-6" data-evento="diagnostico">
+        <span>
+          <span class="block font-display text-lg font-medium tracking-tight text-ink-strong">¿No sabes por dónde empezar?</span>
+          <span class="mt-1 block text-[0.9375rem] text-ink-body">Haz el diagnóstico gratuito: unas preguntas cortas y ves qué conviene arreglar primero.</span>
+        </span>
+        <ArrowRight class="arrow-swap h-5 w-5 shrink-0 text-accent-ink" aria-hidden="true" />
+      </NuxtLink>
     </section>
 
     <!-- 3. Casos reales: antes → después → resultado -->
@@ -365,6 +373,21 @@ const preguntas = [
   font-weight: 500;
   line-height: 1.6;
 }
+
+/* Entrada al diagnóstico para quien no se reconoce en la lista */
+.diagnosis {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  border: 1px solid color-mix(in srgb, var(--accent) 45%, var(--border-subtle));
+  border-radius: var(--radius-card);
+  background: var(--surface-1);
+  padding: 1.25rem;
+  transition: box-shadow 250ms var(--ease-brand);
+}
+
+.diagnosis:hover { box-shadow: var(--shadow-card); }
 
 .service__example {
   color: var(--accent-ink);
