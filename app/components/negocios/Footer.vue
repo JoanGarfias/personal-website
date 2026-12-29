@@ -15,7 +15,7 @@ const { personalUrl } = useRuntimeConfig().public
 
 <style scoped>
 .pie {
-  background: #1D3FBB;
+  background: var(--azul);
   color: #FFFFFF;
 }
 

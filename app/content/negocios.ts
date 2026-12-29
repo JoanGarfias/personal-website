@@ -61,7 +61,17 @@ export const casoDeServicio: Record<string, CasoId> = {
 
 // "Sectores donde he trabajado": giros en los que Joan ha ayudado a resolver problemas
 // (prácticas, servicios o proyectos propios). Sin clientes ni cifras: solo el giro.
-export const sectores = ['Organización de eventos', 'Repostería', 'Hotelería', 'Automotriz', 'Construcción', 'Transporte', 'Salud']
+export type Escena = 'eventos' | 'reposteria' | 'hoteleria' | 'automotriz' | 'construccion' | 'transporte' | 'salud'
+
+export const sectores: { nombre: string, escena: Escena }[] = [
+  { nombre: 'Organización de eventos', escena: 'eventos' },
+  { nombre: 'Repostería', escena: 'reposteria' },
+  { nombre: 'Hotelería', escena: 'hoteleria' },
+  { nombre: 'Automotriz', escena: 'automotriz' },
+  { nombre: 'Construcción', escena: 'construccion' },
+  { nombre: 'Transporte', escena: 'transporte' },
+  { nombre: 'Salud', escena: 'salud' }
+]
 
 export const pasos = [
   { titulo: 'Platicamos', texto: 'Me cuentas cómo trabajas hoy. Yo escucho y pregunto.' },
@@ -77,6 +87,14 @@ export const preguntas = [
   { p: '¿Necesito saber de tecnología?', r: 'No. Me explicas tu negocio con tus palabras y yo te enseño a usar lo que construya.' },
   { p: '¿Qué pasa después de la entrega?', r: 'Sigo disponible para dudas y ajustes. Lo que incluye ese acompañamiento queda escrito en la propuesta.' },
   { p: '¿Trabajas solo con negocios de Oaxaca?', r: 'No. Si estás en el Istmo puedo visitarte, y si estás en otro lugar trabajamos a distancia.' }
+]
+
+// Contacto: frases para empezar el mensaje con un toque
+export const arranques = [
+  { label: 'Se me pierden pedidos', texto: 'Los pedidos me llegan por mensaje y se me pierden.' },
+  { label: 'No me encuentran', texto: 'Me cuesta que los clientes encuentren mi negocio.' },
+  { label: 'Repito lo mismo a diario', texto: 'Paso mucho tiempo repitiendo las mismas tareas.' },
+  { label: 'No sé cómo voy', texto: 'No sé cuánto vendo ni qué me falta sin revisar todo a mano.' }
 ]
 
 // "¿Cuánto te cuesta dejarlo así?": consejo según los números (mismas reglas que la referencia)

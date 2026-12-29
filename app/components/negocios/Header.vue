@@ -34,6 +34,23 @@ const irA = (e: MouseEvent, href: string) => {
   else location.hash = hash
 }
 
+// Sección que se está leyendo: la que cruza la mitad de la pantalla
+const actual = ref('')
+let secciones: IntersectionObserver | undefined
+onMounted(() => {
+  secciones = new IntersectionObserver((entries) => {
+    for (const e of entries) {
+      if (e.isIntersecting) actual.value = `/#${e.target.id}`
+      else if (actual.value === `/#${e.target.id}`) actual.value = ''
+    }
+  }, { rootMargin: '-50% 0px -49% 0px' })
+  for (const { href } of enlaces) {
+    const s = document.querySelector(href.slice(1))
+    if (s) secciones.observe(s)
+  }
+})
+onBeforeUnmount(() => secciones?.disconnect())
+
 // Si la pantalla crece con el menú abierto (girar el celular), se cierra
 let mq: MediaQueryList | undefined
 const alCrecer = (e: MediaQueryListEvent) => { if (e.matches) cerrar() }
@@ -52,7 +69,7 @@ onBeforeUnmount(() => mq?.removeEventListener('change', alCrecer))
         <span>Joan Garfias</span>
       </a>
       <nav aria-label="Principal" class="nav">
-        <a v-for="e in enlaces.slice(0, 3)" :key="e.href" :href="e.href" class="enlace">{{ e.label }}</a>
+        <a v-for="e in enlaces.slice(0, 3)" :key="e.href" :href="e.href" class="enlace" :aria-current="actual === e.href ? 'true' : undefined">{{ e.label }}</a>
         <a href="/#contacto" class="escribeme" data-evento="header-contacto">Escríbeme</a>
       </nav>
       <button
@@ -106,7 +123,10 @@ onBeforeUnmount(() => mq?.removeEventListener('change', alCrecer))
 
 <style scoped>
 .header-fondo {
-  background: #1D3FBB;
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: var(--azul);
   color: #FFFFFF;
 }
 
@@ -116,7 +136,8 @@ onBeforeUnmount(() => mq?.removeEventListener('change', alCrecer))
   align-items: center;
   justify-content: space-between;
   gap: 12px 32px;
-  padding: 20px 24px;
+  min-height: 72px;
+  padding: 8px 24px;
 }
 
 .marca {
@@ -151,15 +172,31 @@ onBeforeUnmount(() => mq?.removeEventListener('change', alCrecer))
   text-decoration: none;
 }
 
-.enlace:hover { text-decoration: underline; text-underline-offset: 4px; }
+/* Subrayado que crece desde la izquierda; se queda puesto en la sección actual */
+.enlace {
+  background: linear-gradient(var(--mango) 0 0) 0 calc(100% - 6px) / 0 3px no-repeat;
+  transition: background-size 0.3s var(--sale);
+}
+
+.enlace:hover,
+.enlace[aria-current] { background-size: 100% 3px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .enlace { transition: none; }
+}
 
 .escribeme {
   padding: 10px 20px;
-  background: #FFB81C;
-  color: #101B4D;
+  border-radius: var(--radio);
+  background: var(--mango);
+  color: var(--tinta);
   font-weight: 700;
   text-decoration: none;
+  transition: background-color 0.2s, transform 0.2s var(--sale);
 }
+
+.escribeme:hover { background: #FFFFFF; }
+.escribeme:active { transform: scale(0.97); }
 
 /* Botón hamburguesa: mismo trazo que las opciones del hero */
 .boton-menu {
@@ -170,7 +207,7 @@ onBeforeUnmount(() => mq?.removeEventListener('change', alCrecer))
   min-height: 48px;
   padding: 0 12px;
   border: 3px solid #FFFFFF;
-  border-radius: 0;
+  border-radius: var(--radio);
   background: transparent;
   color: #FFFFFF;
   font-size: 17px;
@@ -178,7 +215,7 @@ onBeforeUnmount(() => mq?.removeEventListener('change', alCrecer))
   cursor: pointer;
 }
 
-.boton-menu:hover { background: #FFFFFF; color: #1D3FBB; }
+.boton-menu:hover { background: #FFFFFF; color: var(--azul); }
 
 .barras,
 .cruz {
@@ -233,7 +270,7 @@ onBeforeUnmount(() => mq?.removeEventListener('change', alCrecer))
   margin: 0;
   padding: 0;
   border: 0;
-  background: #1D3FBB;
+  background: var(--azul);
   color: #FFFFFF;
   overflow-y: auto;
   overscroll-behavior: contain;
@@ -244,14 +281,14 @@ onBeforeUnmount(() => mq?.removeEventListener('change', alCrecer))
   flex-direction: column;
 }
 
-.menu::backdrop { background: #1D3FBB; }
+.menu::backdrop { background: var(--azul); }
 
 .menu__dentro {
   display: flex;
   flex: 1;
   flex-direction: column;
   box-sizing: border-box;
-  padding: 20px 24px 28px;
+  padding: 12px 24px 28px;
 }
 
 .menu__barra {
@@ -291,7 +328,7 @@ onBeforeUnmount(() => mq?.removeEventListener('change', alCrecer))
 
 .menu__num {
   min-width: 0.7em;
-  color: #FFB81C;
+  color: var(--mango);
   font-size: 0.6em;
   font-stretch: 100%;
 }
@@ -300,8 +337,9 @@ onBeforeUnmount(() => mq?.removeEventListener('change', alCrecer))
   display: block;
   margin-top: 28px;
   padding: 18px;
-  background: #FFB81C;
-  color: #101B4D;
+  border-radius: var(--radio);
+  background: var(--mango);
+  color: var(--tinta);
   font-size: 22px;
   font-weight: 800;
   text-align: center;
@@ -328,8 +366,8 @@ onBeforeUnmount(() => mq?.removeEventListener('change', alCrecer))
 .menu__cortina {
   flex: none;
   height: 56px;
-  border-top: 10px solid #101B4D;
-  background: repeating-linear-gradient(180deg, #DDE4F2 0 20px, #BAC6DF 20px 25px, #8E9CC0 25px 27px);
+  border-top: 10px solid var(--tinta);
+  background: var(--lamina);
 }
 
 /* Entrada: baja como la cortina, salvo con movimiento reducido */

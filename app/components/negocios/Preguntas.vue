@@ -33,10 +33,10 @@ import { preguntas } from '~/content/negocios'
 .lista {
   flex: 2 1 480px;
   min-width: 0;
-  border-top: 3px solid #101B4D;
+  border-top: 3px solid var(--tinta);
 }
 
-.pregunta { border-bottom: 1px solid #A9B4D6; }
+.pregunta { border-bottom: 1px solid var(--linea); }
 
 .pregunta__p {
   display: flex;
@@ -54,13 +54,30 @@ import { preguntas } from '~/content/negocios'
 .pregunta__p::-webkit-details-marker { display: none; }
 
 .mas {
-  color: #C8144F;
+  color: var(--rosa);
   font-size: 34px;
   font-weight: 500;
   line-height: 1;
 }
 
 .pregunta[open] .mas { transform: rotate(45deg); }
+.pregunta__p > span:first-child { transition: transform 0.25s var(--sale); }
+
+/* La respuesta se despliega donde el navegador lo permite; en los demás abre de golpe, como siempre */
+@media (prefers-reduced-motion: no-preference) {
+  .mas { transition: transform 0.3s var(--sale); }
+  .pregunta__p:hover > span:first-child { transform: translateX(8px); }
+
+  @supports (interpolate-size: allow-keywords) {
+    .pregunta { interpolate-size: allow-keywords; }
+    .pregunta::details-content {
+      height: 0;
+      overflow: clip;
+      transition: height 0.32s var(--sale), content-visibility 0.32s allow-discrete;
+    }
+    .pregunta[open]::details-content { height: auto; }
+  }
+}
 
 .pregunta__r {
   max-width: 38em;

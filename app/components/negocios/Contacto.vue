@@ -1,11 +1,20 @@
 <script setup lang="ts">
 // Contacto por WhatsApp con el mensaje prellenado. No envía nada a un servidor:
 // el texto solo sale si la persona abre WhatsApp. El correo se arma al hacer clic (nunca como texto).
+import { MessageCircle } from 'lucide-vue-next'
+import { arranques } from '~/content/negocios'
 import { enlaceWhatsApp } from '~/content/perfil'
 import { abrirCorreo } from '~/utils/correo'
 
 const msg = ref('')
 const quien = ref('')
+
+// Un toque agrega la frase y otro la quita; lo que la persona escribió se conserva
+const alternar = (frase: string) => {
+  msg.value = msg.value.includes(frase)
+    ? msg.value.replace(frase, '').replace(/ {2,}/g, ' ').trim()
+    : `${msg.value.trim()} ${frase}`.trim()
+}
 
 const hrefForm = computed(() => {
   const nombre = quien.value.trim()
@@ -36,9 +45,23 @@ const hrefForm = computed(() => {
       </div>
 
       <div class="formulario n-blanco">
+        <div role="group" aria-labelledby="arranques">
+          <p id="arranques" class="arranques__titulo">Empieza con un toque</p>
+          <div class="arranques">
+            <button
+              v-for="a in arranques"
+              :key="a.label"
+              type="button"
+              class="arranque"
+              :aria-pressed="msg.includes(a.texto)"
+              data-evento="contacto-arranque"
+              @click="alternar(a.texto)"
+            >{{ a.label }}</button>
+          </div>
+        </div>
         <label class="campo">¿Qué quieres resolver?<textarea v-model="msg" rows="4" placeholder="Los pedidos me llegan por mensaje y se me pierden" class="campo__control campo__control--area"></textarea></label>
         <label class="campo">Tu nombre y tu negocio<input v-model="quien" type="text" autocomplete="name" placeholder="Ana, Panadería La Espiga" class="campo__control" /></label>
-        <a :href="hrefForm" target="_blank" rel="noopener" class="enviar" data-evento="contacto-whatsapp">Abrir WhatsApp con mi mensaje</a>
+        <a :href="hrefForm" target="_blank" rel="noopener" class="n-boton enviar" data-evento="contacto-whatsapp"><MessageCircle :size="22" :stroke-width="2.5" aria-hidden="true" />Abrir WhatsApp con mi mensaje</a>
         <p class="correo">¿Prefieres correo? <button type="button" class="correo__btn" data-evento="correo" @click="abrirCorreo">Escríbeme por correo</button></p>
       </div>
     </div>
@@ -47,7 +70,7 @@ const hrefForm = computed(() => {
 
 <style scoped>
 .contacto {
-  background: #C8144F;
+  background: var(--rosa);
   color: #FFFFFF;
 }
 
@@ -92,7 +115,7 @@ const hrefForm = computed(() => {
   position: absolute;
   inset: 0;
   border-radius: 50%;
-  background: #FFB81C;
+  background: var(--mango);
   transform: translate(16px, 16px);
 }
 
@@ -103,9 +126,9 @@ const hrefForm = computed(() => {
   z-index: 2;
   width: 34px;
   height: 34px;
-  border: 4px solid #C8144F;
+  border: 4px solid var(--rosa);
   border-radius: 50%;
-  background: #1D3FBB;
+  background: var(--azul);
 }
 
 .retrato__marco {
@@ -114,7 +137,7 @@ const hrefForm = computed(() => {
   width: 100%;
   height: 100%;
   overflow: hidden;
-  border: 4px solid #101B4D;
+  border: 4px solid var(--tinta);
   border-radius: 50%;
   box-sizing: border-box;
   background: #A50E40;
@@ -144,8 +167,9 @@ const hrefForm = computed(() => {
   gap: 20px;
   box-sizing: border-box;
   padding: 32px 28px;
+  border-radius: var(--radio-panel);
   background: #FFFFFF;
-  color: #101B4D;
+  color: var(--tinta);
 }
 
 .campo { font-weight: 700; }
@@ -156,10 +180,10 @@ const hrefForm = computed(() => {
   box-sizing: border-box;
   margin-top: 8px;
   padding: 14px;
-  border: 2px solid #101B4D;
-  border-radius: 0;
+  border: 2px solid var(--tinta);
+  border-radius: var(--radio);
   background: #FFFFFF;
-  color: #101B4D;
+  color: var(--tinta);
   font-weight: 400;
 }
 
@@ -172,14 +196,38 @@ const hrefForm = computed(() => {
 }
 
 .enviar {
-  padding: 17px 18px;
-  background: #1D3FBB;
-  color: #FFFFFF;
+  min-height: 62px;
   font-size: 20px;
-  font-weight: 700;
-  text-align: center;
-  text-decoration: none;
 }
+
+.arranques__titulo {
+  margin: 0 0 10px;
+  font-weight: 700;
+}
+
+.arranques {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.arranque {
+  min-height: 44px;
+  padding: 8px 16px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--cielo);
+  color: var(--tinta);
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.2;
+  cursor: pointer;
+  transition: background-color 0.2s, color 0.2s, transform 0.2s var(--sale);
+}
+
+.arranque:hover { background: #CFDAF6; }
+.arranque:active { transform: scale(0.96); }
+.arranque[aria-pressed="true"] { background: var(--tinta); color: #FFFFFF; }
 
 .correo {
   margin: 0;
@@ -193,11 +241,11 @@ const hrefForm = computed(() => {
   padding: 10px 0;
   border: 0;
   background: none;
-  color: #1D3FBB;
+  color: var(--azul);
   font-weight: 700;
   text-decoration: underline;
   cursor: pointer;
 }
 
-.correo__btn:hover { color: #101B4D; }
+.correo__btn:hover { color: var(--tinta); }
 </style>

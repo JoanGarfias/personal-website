@@ -18,6 +18,7 @@ useHead({
       <slot />
     </main>
     <NegociosFooter />
+    <NegociosFlotante />
   </div>
 </template>
 
@@ -28,16 +29,34 @@ useHead({
 html:root:has(.tema-negocios) {
   background: #FFFFFF;
   color-scheme: light;
+  /* Alto del header fijo: las anclas y el foco no quedan debajo */
+  scroll-padding-top: 72px;
 }
 
 /* Con el menú de celular abierto, la página de atrás no se desplaza */
 html:root:has(.n-menu[open]) { overflow: hidden; }
 
 .tema-negocios {
+  /* Colores de rótulo */
+  --azul: #1D3FBB;
+  --tinta: #101B4D;
+  --mango: #FFB81C;
+  --rosa: #C8144F;
+  --cielo: #E8EDFA;
+  --linea: #A9B4D6;
+  --suave: #4A5685;
+  --lamina: repeating-linear-gradient(180deg, #DDE4F2 0 20px, #BAC6DF 20px 25px, #8E9CC0 25px 27px);
+  /* Esquinas y movimiento: los mismos en toda la página */
+  --radio: 12px;
+  --radio-panel: 20px;
+  --sale: cubic-bezier(0.22, 1, 0.36, 1);
+  --persiana: cubic-bezier(0.5, 0, 0.15, 1);
+
   min-height: 100dvh;
-  overflow-x: hidden;
+  /* clip y no hidden: hidden rompería el header fijo */
+  overflow-x: clip;
   background: #FFFFFF;
-  color: #101B4D;
+  color: var(--tinta);
   font-family: "Archivo Variable", Archivo, Arial, sans-serif;
   font-size: 18px;
   letter-spacing: normal;
@@ -48,6 +67,29 @@ html:root:has(.n-menu[open]) { overflow: hidden; }
 }
 
 .tema-negocios main:focus { outline: none; }
+.tema-negocios section[id] { scroll-margin-top: 0; }
+
+/* Botones principales: mismo gesto en toda la página */
+.tema-negocios .n-boton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 54px;
+  box-sizing: border-box;
+  padding: 12px 20px;
+  border-radius: var(--radio);
+  background: var(--azul);
+  color: #FFFFFF;
+  font-weight: 700;
+  line-height: 1.2;
+  text-align: center;
+  text-decoration: none;
+  transition: background-color 0.2s, transform 0.2s var(--sale);
+}
+.tema-negocios .n-boton > svg { flex: none; }
+.tema-negocios .n-boton:hover { background: var(--tinta); }
+.tema-negocios .n-boton:active { transform: scale(0.97); }
 
 /* Lo que main.css pone a todo el sitio y aquí no aplica */
 .tema-negocios :is(h1, h2, h3) { color: inherit; text-wrap: wrap; }
