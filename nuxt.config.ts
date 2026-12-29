@@ -79,6 +79,11 @@ export default defineNuxtConfig({
     }
   },
   hooks: {
+    // El layout "negocios" (y con él la fuente Archivo y su CSS) solo existe en el build de proyectos:
+    // así el sitio personal genera exactamente lo mismo que antes del rediseño
+    'app:resolve'(app) {
+      if (!isProyectos) delete app.layouts.negocios
+    },
     // El editor de Studio solo lo usa quien inicia sesión: sin prefetch de su bundle (~930 KB) en cada página
     'build:manifest'(manifest) {
       const skipPrefetch = (key: string) => {
@@ -122,7 +127,11 @@ export default defineNuxtConfig({
   $development: {
     image: { provider: 'ipx' }
   },
-  routeRules: isProyectos ? { '/**': { prerender: true } } : {
+  routeRules: isProyectos ? {
+    // El diagnóstico paso a paso se volvió la sección "¿Cuánto te cuesta dejarlo así?" de la home
+    '/diagnostico': { redirect: { to: '/#cuentas', statusCode: 301 } },
+    '/**': { prerender: true }
+  } : {
     // URLs anteriores a la reestructuración por audiencia (las anclas /#… las redirige pages/index.vue)
     '/proyectos': { redirect: { to: '/contratame#proyectos', statusCode: 301 } },
     '/habilidades': { redirect: { to: '/contratame#stack', statusCode: 301 } },

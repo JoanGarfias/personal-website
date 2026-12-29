@@ -2,7 +2,7 @@
 // Revisa el HTML GENERADO (dist/) del build con SITE_TARGET=proyectos: el texto visible, los alt/title/aria-label/
 // placeholder, el <title>, las meta descripciones/Open Graph y los datos estructurados (JSON-LD).
 // No revisa scripts ni estilos: el visitante no los lee.
-// Excepción: FUENTES, páginas cuyo texto aparece al interactuar y no está en el HTML generado (/diagnostico).
+// Excepción: FUENTES, textos que aparecen al interactuar y no están en el HTML generado (opciones del hero, consejos).
 //
 // Uso:
 //   pnpm check:sin-tecnologia            revisa dist/ (corre `SITE_TARGET=proyectos pnpm build` antes)
@@ -60,7 +60,7 @@ export const textoVisible = (html) => {
   return partes
 }
 
-const FUENTES = ['app/content/diagnostico.ts', 'app/utils/diagnostico.ts', 'app/pages-proyectos/diagnostico.vue']
+const FUENTES = ['app/content/negocios.ts']
 
 // Código fuente sin comentarios, imports ni estilos: lo que queda son sobre todo los textos
 export const textoFuente = codigo => codigo
