@@ -59,7 +59,7 @@ export const perfil = {
   agenda: 'https://calendar.app.google/FumGgtKYeoss6Kro7',
 
   // Sitio de proyectos para negocios (subdominio, Fase 3). null → la puerta "negocio" lleva al formulario con motivo=proyecto.
-  sitioProyectos: 'https://proyectos.joangarfias.me'
+  sitioProyectos: 'https://negocios.joangarfias.me'
 }
 
 // Destino de la puerta "¿Tienes un negocio…?" mientras el subdominio no exista

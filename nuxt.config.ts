@@ -5,7 +5,7 @@ import tailwindcss from "@tailwindcss/vite";
 
 // Dos sitios desde el mismo repo (ver docs/despliegue.md):
 //   SITE_TARGET=personal  (por defecto) → www.joangarfias.me        páginas en app/pages
-//   SITE_TARGET=proyectos               → proyectos.joangarfias.me   páginas en app/pages-proyectos
+//   SITE_TARGET=proyectos               → negocios.joangarfias.me    páginas en app/pages-proyectos
 // Comparten componentes, estilos, contenido y /api/contacto. Cada uno tiene su canonical, sitemap, robots y metadatos.
 const SITE_TARGET = process.env.SITE_TARGET === 'proyectos' ? 'proyectos' : 'personal'
 const isProyectos = SITE_TARGET === 'proyectos'
@@ -22,7 +22,7 @@ const SITES = {
     ogImageAlt: `${perfil.nombre}, ${perfil.titular}`
   },
   proyectos: {
-    url: process.env.PROYECTOS_URL || 'https://proyectos.joangarfias.me',
+    url: process.env.PROYECTOS_URL || 'https://negocios.joangarfias.me',
     name: 'Joan Garfias — Proyectos',
     title: 'Joan Garfias — Proyectos | Soluciones para tu negocio',
     description: 'Tu negocio no debería depender de libretas, mensajes perdidos y horas de trabajo manual. Te ayudo a resolverlo, desde Oaxaca y a distancia.',

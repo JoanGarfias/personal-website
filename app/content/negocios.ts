@@ -1,4 +1,4 @@
-// Textos del sitio para negocios (proyectos.joangarfias.me).
+// Textos del sitio para negocios (negocios.joangarfias.me).
 // REGLA: cero tecnologías ni jerga técnica. Parte de estos textos solo aparece al interactuar,
 // por eso `pnpm check:sin-tecnologia` revisa también este archivo (no solo el HTML generado).
 

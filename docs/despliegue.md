@@ -3,7 +3,7 @@
 | Sitio | Dominio | Objetivo de build | Páginas |
 |---|---|---|---|
 | Personal | `www.joangarfias.me` | `SITE_TARGET=personal` (por defecto) | `app/pages/` |
-| Proyectos | `proyectos.joangarfias.me` | `SITE_TARGET=proyectos` | `app/pages-proyectos/` |
+| Proyectos | `negocios.joangarfias.me` | `SITE_TARGET=proyectos` | `app/pages-proyectos/` |
 
 Los dos comparten componentes, estilos, contenido (`app/content/`) y el formulario (`/api/contacto`).
 Cada uno genera su propio canonical, `sitemap.xml`, `robots.txt`, metadatos Open Graph y datos estructurados
@@ -42,17 +42,17 @@ Cloudflare Pages → `personal-website`. No cambia nada: sigue con `pnpm run bui
 
 ## 3. Dominio y DNS
 
-1. En el proyecto nuevo: **Custom domains → Set up a custom domain** → `proyectos.joangarfias.me`.
+1. En el proyecto nuevo: **Custom domains → Set up a custom domain** → `negocios.joangarfias.me`.
 2. Si la zona `joangarfias.me` está en Cloudflare, el registro se crea solo:
-   `CNAME proyectos → proyectos-joangarfias.pages.dev` (con proxy).
+   `CNAME negocios → <nombre-del-proyecto>.pages.dev` (con proxy).
    Si el DNS está en otro proveedor, crea ese CNAME a mano allá.
 3. Espera a que el certificado diga **Active**.
 
 ## 4. Conectar los dos sitios
 
-Cuando `proyectos.joangarfias.me` ya cargue:
+Cuando `negocios.joangarfias.me` ya cargue:
 
-1. En `app/content/perfil.ts` cambia `sitioProyectos: null` por `'https://proyectos.joangarfias.me'`.
+1. En `app/content/perfil.ts` cambia `sitioProyectos: null` por `'https://negocios.joangarfias.me'`.
    La puerta "¿Tienes un negocio…?" del Inicio y el enlace del footer dejarán de ir al formulario y apuntarán al subdominio.
 2. Haz commit en `main`: se redespliegan los dos sitios.
 
@@ -62,6 +62,6 @@ El sitio de proyectos ya enlaza al personal ("Conoce a Joan") desde el principio
 
 - Cada push a `main` (incluidos los commits de Nuxt Studio) reconstruye los dos sitios. Si algún día quieres evitarlo,
   usa **Build watch paths** en cada proyecto de Cloudflare Pages.
-- Si cambias el subdominio, define `PROYECTOS_URL` (ej. `https://negocios.joangarfias.me`) en el proyecto de Cloudflare
+- Si cambias el subdominio, define `PROYECTOS_URL` (ej. `https://otro.joangarfias.me`) en el proyecto de Cloudflare
   y actualiza `perfil.sitioProyectos`.
 - Los archivos de `public/` se publican en los dos sitios (incluido el CV); no enlazan entre sí.
